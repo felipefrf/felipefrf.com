@@ -11,31 +11,31 @@ const pageUrl = 'https://felipefrf.com/penpad/';
 
 const features = [
   {
-    title: 'Math in handwriting',
-    body: 'A practical subset of LaTeX: \\frac, \\int_a^b, \\sqrt, \\vec, \\hat, \\dot, \\left( \\right), Greek letters, \\partial, \\nabla, boxed results and colored pens.',
+    title: 'Pure-vector PDF & SVG',
+    body: 'Every stroke, highlight, diagram and rule compiles to native page-space Bezier paths with zero embedded bitmaps. Letters in a syllable fuse into single variable-pressure filled strokes, just like tablet ink.',
+  },
+  {
+    title: 'Math & study-note markup',
+    body: 'A practical subset of LaTeX (\\frac, \\int_a^b, \\sqrt, \\vec, \\hat, \\dot, Greek letters, \\partial, \\nabla), variable-pressure hand-drawn symbols, ==highlights==, | graphite derivation steps and inline SVG diagrams.',
   },
   {
     title: 'Believable variation',
-    body: 'Slant, size and baseline drift slowly like a real hand. Each letter has a few shapes and never repeats one back to back, while a legibility clamp keeps everything readable.',
+    body: 'Slant, size, pressure, margin and baseline drift slowly like a real hand. Cursive letters link through calligraphic ligatures, long equations squeeze progressively at the tail, and borrowed glyphs harmonize in slant and nib weight.',
   },
   {
-    title: 'Tablet-ready pages',
-    body: 'Presets for the Goodnotes page, A4 and US Letter (grid, lined, dotted, plain) and reMarkable. PDFs come out at the real page size, ready to import.',
+    title: 'Tablet-ready & MCP',
+    body: 'Presets for Goodnotes, A4, US Letter (grid, lined, dotted, plain) and reMarkable at exact page dimensions, plus a built-in MCP server (penpad mcp) so Claude, ChatGPT or your editor can render notes directly.',
   },
   {
     title: 'Installs anywhere',
-    body: 'Pure pip dependencies (resvg, Pillow, fontTools) and bundled open fonts. No Cairo, no LaTeX, no browser, no API key, no network. Tested on Linux, macOS and Windows.',
-  },
-  {
-    title: 'Reproducible',
-    body: 'The same seed gives the same page, pixel for pixel. Change the seed for a different hand.',
+    body: 'Pure pip wheels (fontTools, skia-pathops, resvg, Pillow) and bundled open fonts. No Cairo, no LaTeX, no browser, no API key, no network. Deterministic per seed on Linux, macOS and Windows.',
   },
 ];
 
 const layers = [
-  { n: '01', title: 'Writer state', body: 'Slant, rotation, size and baseline follow mean-reverting random processes, so neighbouring letters lean and float together and the line wanders, then comes back.' },
-  { n: '02', title: 'Allographs', body: 'Each character gets a fixed repertoire of shapes derived from the seed. The writer draws an “a” in one of four ways and never the same way twice in a row.' },
-  { n: '03', title: 'Instance noise', body: 'Every use redraws part of the outline deformation, so no two letters on a page are pixel-identical.' },
+  { n: '01', title: 'Writer state', body: 'Slant, rotation, size, pen pressure, left margin and baseline follow mean-reverting random processes, so neighbouring letters lean, breathe and vary in weight together.' },
+  { n: '02', title: 'Allographs & ligatures', body: 'Each letter and math symbol (∫, ∇, →, √) keeps a small writer repertoire and never repeats back to back. Consecutive lowercase letters link via tapered calligraphic ligatures fused into single continuous strokes.' },
+  { n: '03', title: 'Organic layout', body: 'Instance noise redraws part of every outline, long equations squeeze only their tail when running out of margin, and occasional prose false-starts get a quick hand strikethrough.' },
 ];
 
 const styles = [
@@ -48,20 +48,27 @@ const markup = [
   ['# Title', 'Title in the accent pen (blue)'],
   ['## Heading', 'Heading in purple'],
   ['text with $...$', 'Paragraph with inline math, wrapped to the page'],
-  ['$$ ... $$', 'Equation on its own line, shrunk to fit if too wide'],
+  ['==highlighted==', 'Translucent vector highlighter stroke behind the ink'],
+  ['$$ ... $$', 'Equation on its own line, progressively squeezed at the tail if too wide'],
   ['$$! ... $$', 'Boxed result'],
+  ['| derivation step', 'Graphite scratchpad block with a vertical left bar'],
+  ['```svg ... ```', 'Inline vector diagram scaled and centered on the page'],
   ['- item, (a) item, 1. item', 'List item with hanging indent'],
   ['> note', 'Side note in purple'],
-  ['{red} line', 'Pen color: black, blue, red, purple, green, gray or #hex'],
+  ['{red} line', 'Pen color: black, navy, blue, red, purple, green, graphite, gray or #hex'],
   ['---', 'New page'],
 ];
 
 const faqs = [
   {
     q: 'How do I get the notes into Goodnotes, Notability or a reMarkable?',
-    a: 'Import the PDF. The default goodnotes paper matches the Goodnotes page size and grid, so imported pages line up with the ones you write by hand.',
+    a: 'Import the PDF. Output is pure vector at exact physical dimensions (Goodnotes, A4, Letter, reMarkable) with zero bitmaps, so imported pages stay crisp at any zoom and line up with pages you write by hand.',
   },
-  { q: 'Does it need LaTeX installed?', a: 'No. penpad reads LaTeX math syntax and draws it itself.' },
+  { q: 'Does it need LaTeX installed?', a: 'No. penpad reads LaTeX math syntax and draws every expression and symbol itself.' },
+  {
+    q: 'Can AI assistants generate notes with it?',
+    a: 'Yes. Install the optional MCP extra (penpad[mcp]) and run penpad mcp to expose render_notes over stdio or streamable HTTP for Claude, ChatGPT or any MCP client.',
+  },
   {
     q: 'Can it write in my own handwriting?',
     a: 'Yes, through a font. Turn your writing into a font (for example with Calligraphr), load it with register_font, and run penpad calibrate on a page you wrote to match paper, grid and pen colors.',
@@ -161,7 +168,7 @@ const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="
     <section class="hero wrap" aria-labelledby="pp-title">
       <a class="now rise back" style="--i:0" href="/">
         <span class="pulse" aria-hidden="true"></span>
-        <span><b>penpad</b> · Open source · MIT · Python 3.9–3.13</span>
+        <span><b>penpad</b> · Open source · MIT · Python 3.9+</span>
       </a>
 
       <h1 id="pp-title">
@@ -171,7 +178,7 @@ const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="
 
       <div class="hero-row">
         <p class="lead rise" style="--i:3">
-          Write Markdown with LaTeX math and get realistic handwritten <strong>PDF or PNG</strong> pages for your iPad
+          Write Markdown with LaTeX math and get pure-vector handwritten <strong>PDF, SVG or PNG</strong> pages for your iPad
           (Goodnotes, Notability), reMarkable, Kindle Scribe or printer. Free, offline, and it installs with
           <span class="mark">pip alone.</span>
         </p>
@@ -283,9 +290,10 @@ const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="
           <div class="terminal">
             <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <pre><span class="p">~</span> {install}
-<span class="p">~</span> penpad demo                <span class="muted"># writes penpad-demo.pdf</span>
-<span class="p">~</span> penpad render notes.md     <span class="muted"># writes notes.pdf</span>
-<span class="p">~</span> penpad render notes.md --style print --paper a4-lines</pre>
+<span class="p">~</span> penpad demo                <span class="muted"># writes pure-vector penpad-demo.pdf</span>
+<span class="p">~</span> penpad render notes.md     <span class="muted"># writes notes.pdf (or -o notes.svg / .png)</span>
+<span class="p">~</span> penpad render notes.md --style print --paper a4-lines
+<span class="p">~</span> penpad mcp                 <span class="muted"># MCP server for Claude, ChatGPT & editors</span></pre>
           </div>
           <div class="alt">
             <div>

@@ -48,12 +48,12 @@ export const featured: Project[] = [
     kind: 'Open source',
     year: '2026',
     blurb:
-      'Transforma anotações em Markdown + LaTeX em páginas manuscritas realistas para iPad, Goodnotes e reMarkable. Um modelo de escrita varia cada glifo, e uma trava garante que o texto continue legível. Veja-o escrever.',
+      'Transforma anotações em Markdown + LaTeX em páginas manuscritas 100% vetoriais para iPad, Goodnotes e reMarkable. Funde letras em traços contínuos com pressão variável, ligaduras caligráficas e margens orgânicas. Veja-o escrever.',
     points: [
-      'Frações, integrais, raízes e vetores diagramados à mão',
-      'Funciona offline e instala com pip; as mesmas notas sempre geram a mesma página',
+      'PDF e SVG puramente vetoriais (zero bitmaps) com traços contínuos, marca-texto, passos de derivação e diagramas SVG',
+      'Matemática desenhada à mão (frações, integrais, raízes, vetores) com aperto progressivo no fim de linhas longas e servidor MCP',
     ],
-    stack: ['Python', 'resvg', 'LaTeX'],
+    stack: ['Python', 'skia-pathops', 'Vector PDF', 'LaTeX', 'MCP'],
     links: [
       { label: 'Página do projeto', href: '/penpad/' },
       { label: 'GitHub', href: 'https://github.com/felipefrf/penpad' },

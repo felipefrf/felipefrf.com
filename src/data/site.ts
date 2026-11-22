@@ -60,12 +60,12 @@ export const featured: Project[] = [
     kind: 'Open source',
     year: '2026',
     blurb:
-      'Turns Markdown + LaTeX notes into realistic handwritten pages for iPad, Goodnotes and reMarkable. A writer model varies every glyph while a legibility clamp keeps it readable. Watch it write.',
+      'Turns Markdown + LaTeX notes into pure-vector handwritten pages for iPad, Goodnotes and reMarkable. Fuses letters into variable-pressure continuous strokes with calligraphic ligatures, organic margins and a legibility clamp. Watch it write.',
     points: [
-      'Fractions, integrals, roots and vectors laid out in handwriting',
-      'Works offline and installs with pip; the same notes always give the same page',
+      'Pure-vector PDF & SVG (zero bitmaps) with merged cursive strokes, highlights, derivation steps and inline SVG diagrams',
+      'Hand-drawn math (fractions, integrals, roots, vectors) with progressive tail-squeeze on long lines and a built-in MCP server',
     ],
-    stack: ['Python', 'resvg', 'LaTeX'],
+    stack: ['Python', 'skia-pathops', 'Vector PDF', 'LaTeX', 'MCP'],
     links: [
       { label: 'Project page', href: '/penpad/' },
       { label: 'GitHub', href: 'https://github.com/felipefrf/penpad' },
