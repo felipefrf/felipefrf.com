@@ -12,7 +12,7 @@ const pageUrl = 'https://felipefrf.com/penpad/';
 const features = [
   {
     title: 'Pure-vector PDF & SVG',
-    body: 'Every stroke, highlight, diagram and rule compiles to native page-space Bezier paths with zero embedded bitmaps. Letters in a syllable fuse into single variable-pressure filled strokes, just like tablet ink.',
+    body: 'Every stroke, highlight, diagram and rule compiles to native page-space Bezier paths with zero embedded bitmaps. Glyph fill and pen-pressure weight fuse via skia-pathops into crisp pure-fill vector strokes.',
   },
   {
     title: 'Math & study-note markup',
@@ -20,7 +20,7 @@ const features = [
   },
   {
     title: 'Believable variation',
-    body: 'Slant, size, pressure, margin and baseline drift slowly like a real hand. Cursive letters link through calligraphic ligatures, long equations squeeze progressively at the tail, and borrowed glyphs harmonize in slant and nib weight.',
+    body: 'Slant, size, rotation, margin and baseline drift slowly like a real hand. Each letter and math symbol keeps a small writer repertoire and never repeats back to back, while long equations squeeze progressively at the tail.',
   },
   {
     title: 'Tablet-ready & MCP',
@@ -33,9 +33,9 @@ const features = [
 ];
 
 const layers = [
-  { n: '01', title: 'Writer state', body: 'Slant, rotation, size, pen pressure, left margin and baseline follow mean-reverting random processes, so neighbouring letters lean, breathe and vary in weight together.' },
-  { n: '02', title: 'Allographs & ligatures', body: 'Each letter and math symbol (∫, ∇, →, √) keeps a small writer repertoire and never repeats back to back. Consecutive lowercase letters link via tapered calligraphic ligatures fused into single continuous strokes.' },
-  { n: '03', title: 'Organic layout', body: 'Instance noise redraws part of every outline, long equations squeeze only their tail when running out of margin, and occasional prose false-starts get a quick hand strikethrough.' },
+  { n: '01', title: 'Writer state', body: 'Slant, rotation, size, left margin and baseline follow mean-reverting random processes, so neighbouring letters lean and float together and the line wanders, then comes back.' },
+  { n: '02', title: 'Allographs', body: 'Each letter and math symbol (∫, ∮, ∇, →, ⇒, ≠, ≈, √) gets a fixed repertoire of shapes derived from the seed and never repeats the same shape twice in a row.' },
+  { n: '03', title: 'Instance noise & pure vectors', body: 'Every use redraws part of the outline deformation, pen weight is baked into pure-fill Bezier paths in page coordinates, and long equations squeeze only their tail when running out of margin.' },
 ];
 
 const styles = [

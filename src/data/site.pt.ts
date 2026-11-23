@@ -48,9 +48,9 @@ export const featured: Project[] = [
     kind: 'Open source',
     year: '2026',
     blurb:
-      'Transforma anotações em Markdown + LaTeX em páginas manuscritas 100% vetoriais para iPad, Goodnotes e reMarkable. Funde letras em traços contínuos com pressão variável, ligaduras caligráficas e margens orgânicas. Veja-o escrever.',
+      'Transforma anotações em Markdown + LaTeX em páginas manuscritas 100% vetoriais para iPad, Goodnotes e reMarkable. Um modelo de escrita varia cada glifo e funde o peso da caneta em vetores limpos no espaço da página, mantendo a leitura nítida. Veja-o escrever.',
     points: [
-      'PDF e SVG puramente vetoriais (zero bitmaps) com traços contínuos, marca-texto, passos de derivação e diagramas SVG',
+      'PDF e SVG puramente vetoriais (zero bitmaps) com traços nativos, marca-texto, passos de derivação e diagramas SVG',
       'Matemática desenhada à mão (frações, integrais, raízes, vetores) com aperto progressivo no fim de linhas longas e servidor MCP',
     ],
     stack: ['Python', 'skia-pathops', 'Vector PDF', 'LaTeX', 'MCP'],
