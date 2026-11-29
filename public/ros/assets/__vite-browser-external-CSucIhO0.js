@@ -1,0 +1,1 @@
+import{d as e}from"./pglite.worker-DoP5S6l7.js";var t=/* @__PURE__ */ e(((e,t)=>{t.exports={}}));export default t();export{t};
