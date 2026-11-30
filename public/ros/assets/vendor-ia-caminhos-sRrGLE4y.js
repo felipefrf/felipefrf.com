@@ -1,0 +1,1 @@
+var e=new URL(`/ros/vendor/`,window.location.href).href;export{e as t};
