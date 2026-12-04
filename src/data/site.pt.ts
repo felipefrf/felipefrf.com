@@ -100,7 +100,7 @@ export const apice = {
   year: '2026',
   blurb:
     'Uma software house que eu e meu irmão tocamos em paralelo. Dois engenheiros, ITA e MIT: desenhamos o sistema e escrevemos o código nós mesmos, para empresas que precisam de software que aguenta o tranco.',
-  href: 'https://software-house-six.vercel.app',
+  href: '/apice/',
   work: [
     {
       client: 'Império Eventos',

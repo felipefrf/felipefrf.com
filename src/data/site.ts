@@ -112,7 +112,7 @@ export const apice = {
   year: '2026',
   blurb:
     'A software house my brother and I run on the side. Two engineers, ITA and MIT: we design the system and write the code ourselves, for companies that need software that holds up.',
-  href: 'https://software-house-six.vercel.app',
+  href: '/apice/',
   work: [
     {
       client: 'Império Eventos',
