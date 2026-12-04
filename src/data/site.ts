@@ -1,3 +1,5 @@
+import { medalvoNumbers as N, compact } from './medalvo';
+
 // All site copy lives here, so updating the site means editing this file.
 
 export const person = {
@@ -50,7 +52,7 @@ export const featured: Project[] = [
     stack: ['FastAPI', 'Postgres', 'pgvector', 'Cloud Run', 'React', 'AI agents'],
     links: [{ label: 'medalvo.com.br', href: 'https://medalvo.com.br' }],
     stats: [
-      { value: '189k', label: 'official exam questions' },
+      { value: compact(N.questoes, 'en'), label: 'official exam questions' },
       { value: '300+', label: 'institutions' },
     ],
   },

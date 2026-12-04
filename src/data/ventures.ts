@@ -1,8 +1,14 @@
 // Copy for the hero simulation, MedAlvo and Império sections, in both languages.
-// MedAlvo numbers are from its repo (frontend/src/lib/numeros.json, 10 Nov 2026).
+// MedAlvo numbers come from medalvo.com.br at build time (see ./medalvo.ts).
 // Império screens are the field app's web preview with demo data (15 Nov 2026).
 import { STEPS_EN, STEPS_PT } from './imperio-steps';
+import { medalvoNumbers as N, fmt, day, growth, since, sinceDays, solvedShare, stores } from './medalvo';
 import type { Lang } from '../i18n/ui';
+
+const imperioStores = {
+  appStore: 'https://apps.apple.com/br/app/imp%C3%A9rio-log%C3%ADstica/id6837447702',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.imperioeventos.logistica',
+};
 
 const en = {
   hero: {
@@ -20,12 +26,36 @@ const en = {
   medalvo: {
     kicker: 'Founder · MedAlvo',
     title: 'A prep company that <span class="serif">runs itself</span>',
-    lead: 'My own company: prep for Brazil’s medical residency exams, built on the official past papers. Web, Android, and inside Claude and ChatGPT. Profitable.',
+    lead: 'My own company: prep for Brazil’s medical residency exams, built on the official past papers. On the web, on iPhone and Android, and inside Claude and ChatGPT. Profitable.',
+    hero: {
+      value: fmt(N.questoes, 'en'),
+      count: N.questoes,
+      label: 'questions from official exams',
+      growth: `${growth('en')} in ${sinceDays} days`,
+      growthNote: `from ${fmt(since.questoes, 'en')} on ${day(since.data, 'en')}`,
+    },
     stats: [
-      { value: '189,157', count: 189157, label: 'questions from official exams' },
-      { value: '334', count: 334, label: 'institutions, 42 specialties' },
-      { value: '99.7%', label: 'with a commented solution, checked against the official answer key' },
+      { value: fmt(N.residencia, 'en'), count: N.residencia, label: 'of them from residency exams; the rest from Revalida, ENADE and medical civil-service exams' },
+      { value: fmt(N.provas_residencia, 'en'), count: N.provas_residencia, label: `residency exam booklets, from ${fmt(N.instituicoes_residencia, 'en')} institutions` },
+      { value: solvedShare('en'), label: 'with a commented solution' },
     ],
+    chart: {
+      title: 'Questions in the bank, day by day',
+      updated: `Updated ${day(N.data, 'en')} from medalvo.com.br`,
+      date: 'Date',
+      questions: 'Questions',
+      table: 'Show as a table',
+    },
+    platforms: {
+      title: 'Where students study',
+      items: [
+        { name: 'medalvo.com.br', sub: 'Web', href: 'https://medalvo.com.br' },
+        { name: 'App Store', sub: 'iPhone and iPad', href: stores.appStore },
+        { name: 'Google Play', sub: 'Android', href: stores.googlePlay },
+        { name: 'ChatGPT', sub: 'In the app directory', href: stores.chatgpt },
+        { name: 'Claude', sub: 'As a connector', href: '' },
+      ],
+    },
     tabs: ['The site', 'What’s inside', 'How it picks', 'Inside Claude', 'Android app'],
     web: {
       title: 'Study for the exam you’re aiming at',
@@ -38,14 +68,14 @@ const en = {
       videoLabel: 'A tour of medalvo.com.br: what’s inside the app, a three-question mini exam, the performance map, full exams by institution, XP and the pen on the question',
     },
     app: {
-      title: 'The Android app',
+      title: 'The phone app',
       body: 'Answer questions from real exams, keep a daily streak and climb a weekly league with your class. Every question shows the official answer and a commented solution.',
       points: [
         'A home-screen widget with your streak, daily goal and reviews due',
         'Study offline; your answers sync when you’re back online',
         'Reminders you can answer right from the notification',
       ],
-      note: 'Submitted to Google Play. Try the question on the phone.',
+      note: 'On the App Store and Google Play. Try the question on the phone.',
     },
     phone: {
       today: 'Today',
@@ -83,7 +113,7 @@ const en = {
       title: 'Everything in one place',
       body: 'What a student needs between now and exam day, built around the official exams.',
       items: [
-        { t: 'Full past exams', d: 'Over 3,100 official exam booklets, timed like the real thing, by institution.' },
+        { t: 'Full past exams', d: `${fmt(N.provas_residencia, 'en')} residency exam booklets, by institution; take a full one timed like the real day.` },
         { t: 'Mistakes become flashcards', d: 'Every miss turns into a card that comes back right before you’d forget it.' },
         { t: 'Train similar questions', d: 'Got one wrong? Three to five more on the same concept, in one tap.' },
         { t: 'Weekly league', d: 'Compete with your class for XP every week, from bronze to diamond.' },
@@ -108,7 +138,8 @@ const en = {
   imperio: {
     kicker: 'Client work · built by Ápice, my software house',
     title: 'The system that runs <span class="serif">an event company</span>',
-    lead: 'Império’s event crews ran on memory and WhatsApp. Now one app walks each crew through the day while the office watches every event live.',
+    lead: 'Império’s event crews ran on memory and WhatsApp. Now one app, on iPhone and Android, walks each crew through the day while the office watches every event live.',
+    stores: { ...imperioStores, label: 'The crew app is on the App Store and Google Play' },
     walkTitle: 'A crew leader’s day, in the app',
     steps: STEPS_EN,
     note: 'Real app, demo account: the people and events are made up.',
@@ -146,12 +177,36 @@ const pt: typeof en = {
   medalvo: {
     kicker: 'Fundador · MedAlvo',
     title: 'Uma empresa de preparação <span class="serif">que roda sozinha</span>',
-    lead: 'Minha empresa: preparação para as provas de residência médica, construída sobre as provas oficiais. Web, Android e dentro do Claude e do ChatGPT. Dá lucro.',
+    lead: 'Minha empresa: preparação para as provas de residência médica, construída sobre as provas oficiais. Na web, no iPhone e no Android, e dentro do Claude e do ChatGPT. Dá lucro.',
+    hero: {
+      value: fmt(N.questoes, 'pt'),
+      count: N.questoes,
+      label: 'questões de provas oficiais',
+      growth: `${growth('pt')} em ${sinceDays} dias`,
+      growthNote: `eram ${fmt(since.questoes, 'pt')} em ${day(since.data, 'pt')}`,
+    },
     stats: [
-      { value: '189.157', count: 189157, label: 'questões de provas oficiais' },
-      { value: '334', count: 334, label: 'instituições, 42 especialidades' },
-      { value: '99,7%', label: 'com resolução comentada, conferida com o gabarito oficial' },
+      { value: fmt(N.residencia, 'pt'), count: N.residencia, label: 'delas de provas de residência; as outras, de Revalida, ENADE e concursos médicos' },
+      { value: fmt(N.provas_residencia, 'pt'), count: N.provas_residencia, label: `cadernos de provas de residência, de ${fmt(N.instituicoes_residencia, 'pt')} instituições` },
+      { value: solvedShare('pt'), label: 'com resolução comentada' },
     ],
+    chart: {
+      title: 'Questões no banco, dia a dia',
+      updated: `Atualizado em ${day(N.data, 'pt')} a partir do medalvo.com.br`,
+      date: 'Data',
+      questions: 'Questões',
+      table: 'Ver como tabela',
+    },
+    platforms: {
+      title: 'Onde os alunos estudam',
+      items: [
+        { name: 'medalvo.com.br', sub: 'Web', href: 'https://medalvo.com.br' },
+        { name: 'App Store', sub: 'iPhone e iPad', href: stores.appStore },
+        { name: 'Google Play', sub: 'Android', href: stores.googlePlay },
+        { name: 'ChatGPT', sub: 'No diretório de apps', href: stores.chatgpt },
+        { name: 'Claude', sub: 'Como conector', href: '' },
+      ],
+    },
     tabs: ['O site', 'O que tem dentro', 'Como escolhe', 'Dentro do Claude', 'App Android'],
     web: {
       title: 'Estude para a prova que você quer',
@@ -164,14 +219,14 @@ const pt: typeof en = {
       videoLabel: 'Um passeio pelo medalvo.com.br: o que tem dentro do app, um minissimulado de três questões, o mapa de desempenho, provas inteiras por instituição, XP e a caneta na questão',
     },
     app: {
-      title: 'O app Android',
+      title: 'O app no celular',
       body: 'Responda questões de provas reais, mantenha a sequência do dia e suba na liga semanal da turma. Toda questão mostra o gabarito oficial e uma resolução comentada.',
       points: [
         'Widget na tela inicial com a sequência, a meta do dia e as revisões',
         'Estude offline; as respostas sincronizam quando a internet volta',
         'Lembretes que você responde direto da notificação',
       ],
-      note: 'Enviado para a Google Play. Responda a questão no celular.',
+      note: 'Na App Store e na Google Play. Responda a questão no celular.',
     },
     phone: {
       today: 'Hoje',
@@ -209,7 +264,7 @@ const pt: typeof en = {
       title: 'Tudo num lugar só',
       body: 'O que o aluno precisa de hoje até o dia da prova, feito em cima das provas oficiais.',
       items: [
-        { t: 'Provas inteiras', d: 'Mais de 3.100 cadernos oficiais, cronometrados como no dia, por instituição.' },
+        { t: 'Provas inteiras', d: `${fmt(N.provas_residencia, 'pt')} cadernos de provas de residência, por instituição; faça a prova inteira no tempo do dia.` },
         { t: 'Erros viram flashcards', d: 'Cada erro vira um card que volta logo antes de você esquecer.' },
         { t: 'Treinar parecidas', d: 'Errou? Três a cinco questões do mesmo conceito, num toque.' },
         { t: 'Liga semanal', d: 'A turma disputa XP toda semana, do bronze ao diamante.' },
@@ -234,7 +289,8 @@ const pt: typeof en = {
   imperio: {
     kicker: 'Projeto para cliente · feito pela Ápice, minha software house',
     title: 'O sistema que move <span class="serif">uma empresa de eventos</span>',
-    lead: 'As equipes da Império trabalhavam de memória e pelo WhatsApp. Agora um app guia cada equipe pelo dia enquanto o escritório acompanha cada evento ao vivo.',
+    lead: 'As equipes da Império trabalhavam de memória e pelo WhatsApp. Agora um app, no iPhone e no Android, guia cada equipe pelo dia enquanto o escritório acompanha cada evento ao vivo.',
+    stores: { ...imperioStores, label: 'O app da equipe está na App Store e na Google Play' },
     walkTitle: 'O dia de um líder de equipe, no app',
     steps: STEPS_PT,
     note: 'App de verdade, conta de demonstração: pessoas e eventos são fictícios.',

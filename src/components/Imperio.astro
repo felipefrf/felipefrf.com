@@ -13,6 +13,8 @@ interface Props {
 const { lang, n } = Astro.props;
 const v = ventures[lang].imperio;
 const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const apple = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.68.97.07 1.96-.5 2.56-1.23z"/></svg>`;
+const play = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.8c-.27.28-.43.72-.43 1.29v15.82c0 .57.16 1.01.43 1.29l.07.06 8.86-8.86v-.2L4.67 2.74l-.07.06zm11.88 11.6-2.95-2.96v-.2l2.95-2.96.07.04 3.5 1.99c1 .57 1 1.5 0 2.07l-3.5 1.99-.07.03zm.07-.04L13.53 11.4 4.6 20.33c.33.35.88.4 1.5.04l10.45-5.96m0-6.72L6.1 1.69c-.62-.35-1.17-.31-1.5.04l8.93 8.93 3.02-3.02z"/></svg>`;
 ---
 
 <section class="block wrap venture imperio-sec" id="imperio" aria-labelledby="imperio-title">
@@ -22,6 +24,12 @@ const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="
       <h2 id="imperio-title" data-split-lines set:html={v.title} />
     </div>
     <p>{v.lead}</p>
+  </div>
+
+  <div class="app-stores" data-reveal>
+    <span class="mono">{v.stores.label}</span>
+    <a class="store" href={v.stores.appStore} target="_blank" rel="noopener"><Fragment set:html={apple} />App Store</a>
+    <a class="store" href={v.stores.googlePlay} target="_blank" rel="noopener"><Fragment set:html={play} />Google Play</a>
   </div>
 
   <!-- one story, in the order a day happens: the order arrives, the week is

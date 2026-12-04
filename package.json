@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node scripts/medalvo-numeros.mjs && astro build",
+    "preview": "astro preview",
+    "numeros": "node scripts/medalvo-numeros.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

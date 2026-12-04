@@ -1,6 +1,7 @@
 // Versão em português (pt-BR) de site.ts. Mesmas chaves, mesma ordem.
 
 import type { Project, Job } from './site';
+import { medalvoNumbers as N, compact } from './medalvo';
 export type { Project, Job, Link } from './site';
 
 export const person = {
@@ -38,7 +39,7 @@ export const featured: Project[] = [
     stack: ['FastAPI', 'Postgres', 'pgvector', 'Cloud Run', 'React', 'AI agents'],
     links: [{ label: 'medalvo.com.br', href: 'https://medalvo.com.br' }],
     stats: [
-      { value: '189 mil', label: 'questões oficiais' },
+      { value: compact(N.questoes, 'pt'), label: 'questões oficiais' },
       { value: '300+', label: 'instituições' },
     ],
   },

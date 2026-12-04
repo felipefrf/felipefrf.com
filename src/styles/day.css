@@ -1715,3 +1715,341 @@ html.day .nav-pill {
     margin-left: auto;
   }
 }
+
+/* ======================= MedAlvo: size and growth of the bank ======================= */
+html.day .ma-growth {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: end;
+  border-top: 1px solid var(--rule-2);
+  padding-top: 32px;
+  margin: 8px 0 0;
+}
+html.day .ma-hero {
+  display: grid;
+  gap: 10px;
+  align-content: end;
+  padding-bottom: 46px;
+}
+html.day .ma-hero b {
+  font: var(--w-display) clamp(64px, 8.4vw, 124px) / 0.9 var(--sans);
+  letter-spacing: var(--track-display);
+  font-variant-numeric: tabular-nums;
+}
+html.day .ma-hero-label {
+  font-size: 19px;
+  color: var(--ink);
+}
+html.day .ma-hero-growth {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+html.day .ma-hero-growth strong {
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+html.day .ma-chart {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+html.day .ma-chart figcaption {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+html.day .ma-plot {
+  position: relative;
+  height: clamp(180px, 22vw, 250px);
+  margin: 0 10px 26px 40px;
+  outline: none;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+html.day .ma-plot:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+  border-radius: 4px;
+}
+html.day .ma-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+html.day .ma-plot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 1px solid var(--rule-2);
+}
+html.day .ma-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--rule);
+}
+html.day .ma-grid i {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: -0.7em;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+html.day .ma-area {
+  fill: var(--mark);
+  opacity: 0.7;
+}
+html.day .ma-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+html.day.js .ma-growth .ma-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s var(--ease) 0.3s;
+}
+html.day .ma-growth.in .ma-line {
+  stroke-dashoffset: 0;
+}
+html.day .ma-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--paper);
+  pointer-events: none;
+}
+html.day .ma-dot-last::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: ma-ping 2.4s var(--ease) 2.2s infinite;
+}
+@keyframes ma-ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+html.day .ma-x {
+  position: absolute;
+  top: calc(100% + 8px);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+html.day .ma-cross {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink-3);
+  pointer-events: none;
+}
+html.day .ma-tip {
+  position: absolute;
+  transform: translate(12px, calc(-100% - 10px));
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+html.day .ma-tip.flip {
+  transform: translate(calc(-100% - 12px), calc(-100% - 10px));
+}
+html.day .ma-tip b {
+  font: 600 16px/1.1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+html.day .ma-tip span {
+  font-size: 11px;
+  opacity: 0.7;
+}
+html.day [hidden].ma-cross,
+html.day [hidden].ma-dot,
+html.day [hidden].ma-tip {
+  display: none;
+}
+html.day .ma-table summary {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  cursor: pointer;
+  width: max-content;
+}
+html.day .ma-table table {
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+html.day .ma-table th,
+html.day .ma-table td {
+  text-align: left;
+  padding: 4px 24px 4px 0;
+  border-bottom: 1px solid var(--rule);
+}
+html.day .ma-table th {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+html.day .ma-updated {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+html.day .ma-stats {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 28px 0 0;
+}
+html.day .ma-stats span {
+  max-width: 280px;
+}
+
+/* where students study: web, both stores, ChatGPT, Claude */
+html.day .ma-where {
+  margin: 0 0 48px;
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 0 26px;
+}
+html.day .ma-where h3 {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-2);
+  margin: 0 0 14px;
+}
+html.day .ma-where ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+html.day .ma-where a,
+html.day .ma-where li > div {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  padding: 14px 40px 14px 16px;
+  border: 1px solid var(--rule-2);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+html.day .ma-where a:hover {
+  border-color: var(--ink);
+  background: var(--card);
+}
+html.day .ma-where b {
+  font-weight: 500;
+  font-size: 16px;
+}
+html.day .ma-where span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+html.day .ma-where svg {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+html.day .ma-where a:hover svg {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+/* the apps on the stores (Império) */
+html.day .app-stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: -8px 0 36px;
+}
+html.day .app-stores > .mono {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-right: 6px;
+}
+html.day .store {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+html.day .store:hover {
+  background: var(--accent-ink);
+  transform: translateY(-1px);
+}
+html.day .store svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 900px) {
+  html.day .ma-growth {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  html.day .ma-hero {
+    padding-bottom: 0;
+  }
+  html.day .ma-where ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  html.day .ma-where li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  html.day .ma-stats {
+    grid-template-columns: 1fr;
+  }
+  html.day .ma-stats > div,
+  html.day .ma-stats > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+  html.day .ma-stats > div + div {
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.day .ma-growth .ma-line {
+    stroke-dasharray: none;
+    transition: none;
+  }
+  html.day .ma-dot-last::before {
+    animation: none;
+  }
+}

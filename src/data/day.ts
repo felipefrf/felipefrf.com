@@ -2,13 +2,14 @@
 // the job now, where I learned to ship, my own company, client work, then side
 // projects and the education under all of it.
 import type { Lang } from '../i18n/ui';
+import { medalvoNumbers as N, fmt } from './medalvo';
 
 export const day = {
   en: {
     nav: { hexagon: 'Hexagon', journey: 'Journey', work: 'Side projects', education: 'Education' },
     heroCta: 'See the work',
     impact: [
-      { value: '189,157', label: 'questions in MedAlvo, the prep company I run', detail: 'Profitable · web, Android, Claude and ChatGPT' },
+      { value: fmt(N.questoes, 'en'), label: 'questions in MedAlvo, the prep company I run', detail: 'Profitable · web, iPhone, Android, Claude and ChatGPT' },
       { value: '−95%', label: 'manual review of court notices at NG.CASH', detail: 'Production AI in a fintech, 2026' },
       { value: '11 wk', label: 'from first meeting to Império’s crews using the system', detail: 'Client work through Ápice, 2026' },
       { value: '1st', label: 'overall, gold medal', detail: 'Iberoamerican Physics Olympiad 2020' },
@@ -77,7 +78,7 @@ export const day = {
     nav: { hexagon: 'Hexagon', journey: 'Trajetória', work: 'Projetos', education: 'Formação' },
     heroCta: 'Ver o trabalho',
     impact: [
-      { value: '189.157', label: 'questões no MedAlvo, a empresa de preparação que eu dirijo', detail: 'Lucrativa · web, Android, Claude e ChatGPT' },
+      { value: fmt(N.questoes, 'pt'), label: 'questões no MedAlvo, a empresa de preparação que eu dirijo', detail: 'Lucrativa · web, iPhone, Android, Claude e ChatGPT' },
       { value: '−95%', label: 'de revisão manual de intimações na NG.CASH', detail: 'IA em produção numa fintech, 2026' },
       { value: '11 sem', label: 'da primeira reunião às equipes da Império usando o sistema', detail: 'Projeto para cliente pela Ápice, 2026' },
       { value: '1º', label: 'lugar geral, ouro', detail: 'Olimpíada Iberoamericana de Física 2020' },

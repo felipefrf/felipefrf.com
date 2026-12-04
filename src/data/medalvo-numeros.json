@@ -1,0 +1,65 @@
+{
+ "data": "2026-12-04",
+ "questoes": 490053,
+ "residencia": 282744,
+ "com_resolucao": 489525,
+ "provas_residencia": 7615,
+ "instituicoes_residencia": 713,
+ "historico": [
+  {
+   "data": "2026-11-10",
+   "questoes": 189157,
+   "residencia": 164243
+  },
+  {
+   "data": "2026-11-19",
+   "questoes": 186209,
+   "residencia": 161335
+  },
+  {
+   "data": "2026-11-22",
+   "questoes": 288652,
+   "residencia": 180816
+  },
+  {
+   "data": "2026-11-23",
+   "questoes": 295064,
+   "residencia": 182547
+  },
+  {
+   "data": "2026-11-25",
+   "questoes": 314825,
+   "residencia": 201847
+  },
+  {
+   "data": "2026-11-26",
+   "questoes": 390869,
+   "residencia": 277996
+  },
+  {
+   "data": "2026-11-27",
+   "questoes": 400664,
+   "residencia": 282559
+  },
+  {
+   "data": "2026-11-28",
+   "questoes": 475955,
+   "residencia": 282580
+  },
+  {
+   "data": "2026-11-29",
+   "questoes": 482268,
+   "residencia": 282598
+  },
+  {
+   "data": "2026-12-03",
+   "questoes": 490053,
+   "residencia": 282744
+  },
+  {
+   "data": "2026-12-04",
+   "questoes": 490053,
+   "residencia": 282744
+  }
+ ]
+}

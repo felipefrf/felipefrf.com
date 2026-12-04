@@ -1,8 +1,11 @@
 ---
-// MedAlvo: numbers, the real product at work (six recorded clips of a demo
-// student on the web and the phone), then studying inside Claude (an
+// MedAlvo: the size of the bank and how fast it grew (numbers and curve come
+// from medalvo.com.br at build time), where students study (web, both app
+// stores, ChatGPT, Claude), the real product at work (six recorded clips of a
+// demo student on the web and the phone), then studying inside Claude (an
 // animated run of the MedAlvo connector).
 import { ventures } from '../data/ventures';
+import { medalvoNumbers, fmt, compact, day } from '../data/medalvo';
 import Showcase from './Showcase.astro';
 import type { Lang } from '../i18n/ui';
 
@@ -13,6 +16,28 @@ interface Props {
 const { lang, n } = Astro.props;
 const m = ventures[lang].medalvo;
 const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// The growth curve, drawn at build time. x is real time (days), y starts at
+// zero so the area never exaggerates the jump. Labels live in HTML on top of
+// the SVG, so the SVG can stretch with the column without distorting text.
+const hist = medalvoNumbers.historico;
+const t = (iso: string) => Date.parse(iso + 'T00:00:00Z');
+const t0 = t(hist[0].data);
+const t1 = t(hist[hist.length - 1].data);
+const step = 100_000;
+const yMax = Math.ceil((Math.max(...hist.map((h) => h.questoes)) * 1.08) / step) * step;
+const W = 600;
+const H = 220;
+const pts = hist.map((h) => ({
+  x: ((t(h.data) - t0) / (t1 - t0)) * W,
+  y: H - (h.questoes / yMax) * H,
+  label: day(h.data, lang),
+  value: fmt(h.questoes, lang),
+}));
+const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+const area = `${line} L${W},${H} L0,${H} Z`;
+const ticks = Array.from({ length: yMax / step + 1 }, (_, i) => i * step).filter((v) => v > 0);
+const last = pts[pts.length - 1];
 ---
 
 <section class="block wrap venture medalvo-sec" id="medalvo" aria-labelledby="medalvo-title">
@@ -24,7 +49,42 @@ const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="
     <p>{m.lead}</p>
   </div>
 
-  <div class="v-stats" data-reveal>
+  <div class="ma-growth" data-reveal>
+    <div class="ma-hero">
+      <b data-count={m.hero.count}>{m.hero.value}</b>
+      <span class="ma-hero-label">{m.hero.label}</span>
+      <span class="ma-hero-growth"><strong>{m.hero.growth}</strong> · {m.hero.growthNote}</span>
+    </div>
+
+    <figure class="ma-chart" data-growth>
+      <figcaption class="mono">{m.chart.title}</figcaption>
+      <div class="ma-plot" tabindex="0" role="img" aria-label={`${m.chart.title}: ${pts[0].value} (${pts[0].label}) → ${last.value} (${last.label})`} data-points={JSON.stringify(pts.map((p) => ({ x: p.x / W, y: p.y / H, l: p.label, v: p.value })))}>
+        {ticks.map((v) => (
+          <span class="ma-grid" style={`bottom:${(v / yMax) * 100}%`}><i class="mono">{compact(v, lang)}</i></span>
+        ))}
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          <path class="ma-area" d={area} />
+          <path class="ma-line" d={line} pathLength="1" />
+        </svg>
+        <span class="ma-dot ma-dot-last" style={`left:${(last.x / W) * 100}%;top:${(last.y / H) * 100}%`} />
+        <span class="ma-x mono" style="left:0">{pts[0].label}</span>
+        <span class="ma-x mono ma-x-end" style="right:0">{last.label}</span>
+        <span class="ma-cross" hidden />
+        <span class="ma-dot ma-dot-hover" hidden />
+        <span class="ma-tip" hidden><b /><span class="mono" /></span>
+      </div>
+      <details class="ma-table">
+        <summary class="mono">{m.chart.table}</summary>
+        <table>
+          <thead><tr><th scope="col">{m.chart.date}</th><th scope="col">{m.chart.questions}</th></tr></thead>
+          <tbody>{pts.map((p) => <tr><td>{p.label}</td><td>{p.value}</td></tr>)}</tbody>
+        </table>
+      </details>
+      <p class="ma-updated mono">{m.chart.updated}</p>
+    </figure>
+  </div>
+
+  <div class="v-stats ma-stats" data-reveal>
     {
       m.stats.map((s) => (
         <div>
@@ -33,6 +93,30 @@ const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="
         </div>
       ))
     }
+  </div>
+
+  <div class="ma-where" data-reveal>
+    <h3 class="mono">{m.platforms.title}</h3>
+    <ul>
+      {
+        m.platforms.items.map((p) => (
+          <li>
+            {p.href ? (
+              <a href={p.href} target="_blank" rel="noopener">
+                <b>{p.name}</b>
+                <span>{p.sub}</span>
+                <Fragment set:html={arrow} />
+              </a>
+            ) : (
+              <div>
+                <b>{p.name}</b>
+                <span>{p.sub}</span>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 
   <Showcase lang={lang} dir="medalvo/v2" url="medalvo.com.br" />
@@ -86,3 +170,45 @@ const arrow = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="
     <a class="btn btn-sm btn-primary magnetic" href="https://medalvo.com.br" target="_blank" rel="noopener">{m.cta} <Fragment set:html={arrow} /></a>
   </div>
 </section>
+
+<script>
+  // Crosshair on the growth curve: the pointer (or the arrow keys) picks the
+  // nearest day; the tooltip shows its count. Text goes in with textContent.
+  document.querySelectorAll<HTMLElement>('[data-growth] .ma-plot').forEach((plot) => {
+    const pts: { x: number; y: number; l: string; v: string }[] = JSON.parse(plot.dataset.points || '[]');
+    const cross = plot.querySelector<HTMLElement>('.ma-cross')!;
+    const dot = plot.querySelector<HTMLElement>('.ma-dot-hover')!;
+    const tip = plot.querySelector<HTMLElement>('.ma-tip')!;
+    let cur = -1;
+    const show = (i: number) => {
+      cur = i;
+      const p = pts[i];
+      cross.style.left = dot.style.left = `${p.x * 100}%`;
+      dot.style.top = `${p.y * 100}%`;
+      tip.querySelector('b')!.textContent = p.v;
+      tip.querySelector('span')!.textContent = p.l;
+      tip.style.left = `${p.x * 100}%`;
+      tip.style.top = `${p.y * 100}%`;
+      tip.classList.toggle('flip', p.x > 0.6);
+      cross.hidden = dot.hidden = tip.hidden = false;
+    };
+    const hide = () => {
+      cur = -1;
+      cross.hidden = dot.hidden = tip.hidden = true;
+    };
+    const nearest = (fx: number) =>
+      pts.reduce((best, p, i) => (Math.abs(p.x - fx) < Math.abs(pts[best].x - fx) ? i : best), 0);
+    plot.addEventListener('pointermove', (e) => {
+      const r = plot.getBoundingClientRect();
+      show(nearest((e.clientX - r.left) / r.width));
+    });
+    plot.addEventListener('pointerleave', hide);
+    plot.addEventListener('blur', hide);
+    plot.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const d = e.key === 'ArrowRight' ? 1 : -1;
+      show(cur < 0 ? (d > 0 ? 0 : pts.length - 1) : Math.min(pts.length - 1, Math.max(0, cur + d)));
+    });
+  });
+</script>

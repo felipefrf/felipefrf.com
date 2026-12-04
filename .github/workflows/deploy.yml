@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild every day so MedAlvo's numbers (fetched at build time from
+  # medalvo.com.br) never go stale, even when nothing here changes.
+  schedule:
+    - cron: '30 13 * * *'
   workflow_dispatch:
 
 permissions:
